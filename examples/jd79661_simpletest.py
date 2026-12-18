@@ -4,15 +4,21 @@
 
 """Simple test script for 2.13" Quad Color Display"""
 
+import sys
 import time
 
 import board
 import displayio
+import supervisor
 from fourwire import FourWire
 
 import adafruit_jd79661
 
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 spi = board.SPI()
 epd_cs = board.D9
